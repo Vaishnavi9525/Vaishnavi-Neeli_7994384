@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Community Event Portal</title>
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- Navigation -->
+
+<nav>
+<a href="#home">Home</a>
+<a href="#events">Events</a>
+<a href="#gallery">Gallery</a>
+<a href="#register">Register</a>
+<a href="#contact">Contact</a>
+<a href="help.html" target="_blank">Help</a>
+</nav>
+
+<!-- Main -->
+
+<section id="home">
+
+<div id="welcomeBanner">
+
+<h1>Welcome to Community Event Portal</h1>
+
+<p>
+Special Offer :
+<span style="color:red;font-weight:bold;">
+First 50 Registrations Free
+</span>
+</p>
+
+<p class="highlight">
+Register today and enjoy community activities.
+</p>
+
+</div>
+
+</section>
+
+<section id="events">
+
+<h2>Upcoming Events</h2>
+
+<ul>
+<li>Music Festival</li>
+<li>Food Carnival</li>
+<li>Sports Meet</li>
+</ul>
+
+</section>
+
+<!-- Image Gallery -->
+
+<section id="gallery">
+
+<h2>Community Event Gallery</h2>
+
+<table border="1">
+
+<caption>
+Images from Previous Events
+</caption>
+
+<tr>
+
+<td>
+<img
+src="https://media.istockphoto.com/id/1806011581/photo/overjoyed-happy-young-people-dancing-jumping-and-singing-during-concert-of-favorite-group.jpg?s=612x612&w=0&k=20&c=cMFdhX403-yKneupEN-VWSfFdy6UWf1H0zqo6QBChP4="
+alt="Music Event"
+title="Music Event"
+class="gallery"
+ondblclick="enlarge(this)">
+<br>
+Music Event
+</td>
+
+<td>
+<img
+src="https://plasticcontainercity.com/media/magefan_blog/title2.jpg"
+alt="Food Event"
+title="Food Event"
+class="gallery"
+ondblclick="enlarge(this)">
+<br>
+Food Event
+</td>
+
+<td>
+<img
+src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnwB9I57nXicWqdVEv6Ty8mEpbQor9nz4HDQ&s"
+alt="Sports Event"
+title="Sports Event"
+class="gallery"
+ondblclick="enlarge(this)">
+<br>
+Sports Event
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+<img
+src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLMGVibl1wpCpUKt25onxLsQyAfVye1AktzQ&s"
+alt="Book Fair"
+title="Book Fair"
+class="gallery"
+ondblclick="enlarge(this)">
+<br>
+Book Fair
+</td>
+
+<td>
+<img
+src="https://utsav.gov.in/public/event_category_banner/1656592649.png"
+alt="Dance Program"
+title="Dance Program"
+class="gallery"
+ondblclick="enlarge(this)">
+<br>
+Dance Program
+</td>
+
+<td>
+<img
+src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1n2IOKpGzHJuQbQHUlQ9YH0VPT-A0pU8byg&s"
+alt="Community Meeting"
+title="Community Meeting"
+class="gallery"
+ondblclick="enlarge(this)">
+<br>
+Community Meeting
+</td>
+
+</tr>
+
+</table>
+
+</section>
+<label>Email</label>
+<input
+type="email"
+placeholder="Enter Email"
+required>
+
+<label>Date</label>
+<input
+type="date"
+required>
+
+<label>Phone</label>
+<input
+type="text"
+id="phone"
+placeholder="Enter Phone Number"
+onblur="validatePhone()">
+
+<label>Event Type</label>
+
+<select
+id="eventType"
+onchange="showFee()">
+
+<option value="">Select Event</option>
+<option value="100">Music Festival</option>
+<option value="150">Food Carnival</option>
+<option value="200">Sports Meet</option>
+
+</select>
+
+<p id="fee"></p>
+
+<label>Feedback</label>
+
+<textarea
+id="feedback"
+placeholder="Enter Feedback"
+onkeyup="countChars()"></textarea>
+
+<p>
+Characters :
+<span id="count">0</span>
+</p>
+
+<button type="submit">
+Register
+</button>
+
+<output id="result"></output>
+
+</form>
+
+</section>
+
+<section>
+
+<h2>Event Promo Video</h2>
+
+<video width="700" height="400" controls>
+
+<source src="promo.mp4" type="video/mp4">
+
+Your browser does not support the video tag.
+
+</video>
+
+</section>
+
+<!-- Local Storage -->
+
+<section>
+
+<h2>User Preferences</h2>
+
+<select id="preference">
+
+<option>Music Festival</option>
+<option>Food Carnival</option>
+<option>Sports Meet</option>
+
+</select>
+
+<br><br>
+
+<button onclick="savePreference()">
+Save Preference
+</button>
+
+<button onclick="clearPreference()">
+Clear Preference
+</button>
+
+</section>
+
+<!-- Geolocation -->
+
+<section>
+
+<h2>Find Nearby Events</h2>
+
+<button onclick="getLocation()">
+Find Nearby Events
+</button>
+
+<p id="location"></p>
+
+</section>
+
+<!-- Contact -->
+
+<section id="contact">
+
+<h2>Contact</h2>
+
+<p>Email : support@communityportal.com</p>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+© 2026 Local Community Event Portal
+</footer>
+
+<script>
+
+console.log("Welcome to Community Portal");
+
+window.onload=function(){
+
+alert("Page Loaded Successfully");
+
+let saved=localStorage.getItem("event");
+
+if(saved){
+document.getElementById("preference").value=saved;
+}
+
+}
+
+function validatePhone(){
+
+let phone=document.getElementById("phone").value;
+
+if(phone.length!=10){
+
+alert("Phone number must contain 10 digits");
+
+}
+
+}
+
+function showFee(){
+
+let fee=document.getElementById("eventType").value;
+
+document.getElementById("fee").innerHTML=
+"Event Fee : ₹"+fee;
+
+}
+
+function submitForm(event){
+
+event.preventDefault();
+
+document.getElementById("result").innerHTML=
+"Registration Successful";
+
+alert("Registration Completed");
+
+}
+
+function enlarge(img){
+
+if(img.style.width=="400px"){
+
+img.style.width="250px";
+
+}
+else{
+
+img.style.width="400px";
+
+}
+
+}
+
+function countChars(){
+
+let text=document.getElementById("feedback").value;
+
+document.getElementById("count").innerHTML=
+text.length;
+
+}
+
+function videoReady(){
+
+document.getElementById("videoMsg").innerHTML=
+"Video Ready To Play";
+
+}
+
+window.onbeforeunload=function(){
+
+return "You have unsaved changes.";
+
+}
+
+function savePreference(){
+
+let value=document.getElementById("preference").value;
+
+localStorage.setItem("event",value);
+
+sessionStorage.setItem("event",value);
+
+alert("Preference Saved");
+
+}
+
+function clearPreference(){
+
+localStorage.clear();
+
+sessionStorage.clear();
+
+alert("Preference Cleared");
+
+}
+
+function getLocation(){
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(
+
+function(position){
+
+document.getElementById("location").innerHTML=
+
+"Latitude : "+
+position.coords.latitude+
+
+"<br>Longitude : "+
+position.coords.longitude;
+
+},
+
+function(error){
+
+alert("Location Access Denied");
+
+},
+
+{
+enableHighAccuracy:true,
+timeout:5000
+}
+
+);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
